@@ -20,6 +20,17 @@ const BUTTONS = {
 const formatPrice = (price) =>
   price > 0 ? `${new Intl.NumberFormat('ru-RU').format(price)} сум` : 'Уточняйте цену';
 
+function formatMenuItem(item) {
+  if (item.variants?.length) {
+    const variants = item.variants
+      .map((variant) => `${variant.label}: ${formatPrice(variant.price)}`)
+      .join(' · ');
+    return `• ${item.name}\n  ${variants}`;
+  }
+
+  return `• ${item.name} — ${formatPrice(item.price)}`;
+}
+
 const normalize = (text) => text.trim().toLowerCase().replace(/ё/g, 'е');
 
 const categoryButton = ({ emoji, name }) => `${emoji} ${name}`;
@@ -68,7 +79,7 @@ function buildFullMenuMessages() {
       `${category.emoji} ${category.name}`,
       ...MENU
         .filter((item) => item.category === category.id)
-        .map((item) => `• ${item.name} — ${formatPrice(item.price)}`)
+        .map(formatMenuItem)
     ];
     const categoryLength = categoryLines.join('\n').length + 1;
     if (chunk.length > 2 && length + categoryLength > 3500) {
@@ -92,7 +103,7 @@ function categoryMenuText(category) {
     `${category.emoji} ${category.name}`,
     `${items.length} блюд`,
     '',
-    ...items.map((item) => `• ${item.name} — ${formatPrice(item.price)}`),
+    ...items.map(formatMenuItem),
     '',
     `Для заказа откройте сайт: ${SITE_MENU_URL}`,
   ].join('\n');

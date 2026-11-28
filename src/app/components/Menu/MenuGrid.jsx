@@ -35,7 +35,7 @@ export default function MenuGrid() {
             </div>
 
             {selected && (
-                <MenuModal item={selected} onClose={() => setSelected(null)} />
+                <MenuModal key={selected.id} item={selected} onClose={() => setSelected(null)} />
             )}
         </div>
     );

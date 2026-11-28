@@ -4,9 +4,16 @@ import { useCart } from '@/app/context/CartContext';
 
 export default function MenuItem({ item, onOpen }) {
     const { addToCart } = useCart();
+    const minVariantPrice = item.variants?.length
+        ? Math.min(...item.variants.map((variant) => variant.price))
+        : null;
 
     const handleAdd = (e) => {
         e.stopPropagation();
+        if (item.variants?.length) {
+            onOpen();
+            return;
+        }
         addToCart(item);
     };
 
@@ -20,13 +27,20 @@ export default function MenuItem({ item, onOpen }) {
                     onError={(e) => { e.currentTarget.src = '/images/placeholder.png'; }}
                 />
                 <div className="menu__card-overlay" />
+                {item.variants?.length > 0 && (
+                    <span className="menu__card-variants-badge">
+                        {item.variants.length} варианта
+                    </span>
+                )}
             </div>
             <div className="menu__card-body">
                 <h3 className="menu__card-title">{item.name}</h3>
                 <p className="menu__card-desc">{item.description}</p>
                 <div className="menu__card-footer">
                     <span className="menu__card-price">
-                        {item.price > 0 ? (
+                        {minVariantPrice !== null ? (
+                            <>от {minVariantPrice.toLocaleString()} <small>сум</small></>
+                        ) : item.price > 0 ? (
                             <>{item.price.toLocaleString()} <small>сум</small></>
                         ) : (
                             <small>Уточняйте цену</small>
@@ -35,7 +49,9 @@ export default function MenuItem({ item, onOpen }) {
                     <button
                         className="menu__card-add"
                         onClick={handleAdd}
-                        aria-label={`Добавить ${item.name} в корзину`}
+                        aria-label={item.variants?.length
+                            ? `Выбрать вариант ${item.name}`
+                            : `Добавить ${item.name} в корзину`}
                     >
                         <FaPlus size={13} />
                     </button>

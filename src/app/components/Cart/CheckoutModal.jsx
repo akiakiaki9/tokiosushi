@@ -69,7 +69,10 @@ export default function CheckoutModal() {
         setSending(true);
 
         const orderDetails = cart
-            .map((i) => `• ${i.name} × ${i.qty} — ${(i.qty * i.price).toLocaleString()} сум`)
+            .map((i) => {
+                const variant = i.variantLabel ? ` (${i.variantLabel})` : '';
+                return `• ${i.name}${variant} × ${i.qty} — ${(i.qty * i.price).toLocaleString()} сум`;
+            })
             .join('\n');
 
         try {

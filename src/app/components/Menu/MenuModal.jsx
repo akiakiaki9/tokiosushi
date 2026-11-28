@@ -6,6 +6,10 @@ import { useCart } from '@/app/context/CartContext';
 export default function MenuModal({ item, onClose }) {
     const { addToCart } = useCart();
     const [qty, setQty] = useState(1);
+    const [selectedVariantId, setSelectedVariantId] = useState(null);
+    const variants = item.variants || [];
+    const selectedVariant = variants.find((variant) => variant.id === selectedVariantId);
+    const unitPrice = selectedVariant?.price ?? item.price;
 
     useEffect(() => {
         const prev = document.body.style.overflow;
@@ -20,7 +24,18 @@ export default function MenuModal({ item, onClose }) {
     }, [onClose]);
 
     const handleAdd = () => {
-        for (let i = 0; i < qty; i++) addToCart(item);
+        if (variants.length && !selectedVariant) return;
+
+        const cartItem = selectedVariant
+            ? {
+                ...item,
+                price: selectedVariant.price,
+                variantId: selectedVariant.id,
+                variantLabel: selectedVariant.label,
+            }
+            : item;
+
+        for (let i = 0; i < qty; i++) addToCart(cartItem);
         onClose();
     };
 
@@ -42,6 +57,28 @@ export default function MenuModal({ item, onClose }) {
                     <h2 className="modal__title">{item.name}</h2>
                     <p className="modal__desc">{item.description}</p>
 
+                    {variants.length > 0 && (
+                        <div className="modal__variants" role="group" aria-label="Выберите размер или порцию">
+                            <span className="modal__variants-title">Размер / порция</span>
+                            <div className="modal__variants-list">
+                                {variants.map((variant) => (
+                                    <button
+                                        key={variant.id}
+                                        type="button"
+                                        className={`modal__variant ${
+                                            selectedVariantId === variant.id ? 'modal__variant--selected' : ''
+                                        }`}
+                                        onClick={() => setSelectedVariantId(variant.id)}
+                                        aria-pressed={selectedVariantId === variant.id}
+                                    >
+                                        <span>{variant.label}</span>
+                                        <strong>{variant.price.toLocaleString()} сум</strong>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
                     <div className="modal__qty">
                         <button onClick={() => setQty((q) => Math.max(1, q - 1))}>
                             <FaMinus size={11} />
@@ -54,13 +91,19 @@ export default function MenuModal({ item, onClose }) {
 
                     <div className="modal__footer">
                         <span className="modal__price">
-                            {item.price > 0 ? (
-                                <>{(item.price * qty).toLocaleString()} <small>сум</small></>
+                            {variants.length > 0 && !selectedVariant ? (
+                                <small>Выберите вариант</small>
+                            ) : unitPrice > 0 ? (
+                                <>{(unitPrice * qty).toLocaleString()} <small>сум</small></>
                             ) : (
                                 <small>Уточняйте цену</small>
                             )}
                         </span>
-                        <button className="btn-primary" onClick={handleAdd}>
+                        <button
+                            className="btn-primary"
+                            onClick={handleAdd}
+                            disabled={variants.length > 0 && !selectedVariant}
+                        >
                             <FaPlus size={12} /> В корзину
                         </button>
                     </div>

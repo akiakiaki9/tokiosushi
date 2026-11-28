@@ -51,7 +51,7 @@ export default function CartSidebar() {
                     )}
 
                     {cart.map((item) => (
-                        <div key={item.id} className="cart__item">
+                        <div key={item.key} className="cart__item">
                             <img
                                 src={item.image || '/images/placeholder.png'}
                                 alt={item.name}
@@ -60,18 +60,21 @@ export default function CartSidebar() {
                             />
                             <div className="cart__info">
                                 <p className="cart__name">{item.name}</p>
+                                {item.variantLabel && (
+                                    <p className="cart__variant">{item.variantLabel}</p>
+                                )}
                                 <p className="cart__price">{item.price.toLocaleString()} сум</p>
                                 <div className="cart__qty">
-                                    <button onClick={() => updateQty(item.id, -1)} aria-label="Минус">
+                                    <button onClick={() => updateQty(item.key, -1)} aria-label="Минус">
                                         <FaMinus size={10} />
                                     </button>
                                     <span>{item.qty}</span>
-                                    <button onClick={() => updateQty(item.id, 1)} aria-label="Плюс">
+                                    <button onClick={() => updateQty(item.key, 1)} aria-label="Плюс">
                                         <FaPlus size={10} />
                                     </button>
                                     <button
                                         className="cart__remove"
-                                        onClick={() => removeFromCart(item.id)}
+                                        onClick={() => removeFromCart(item.key)}
                                         aria-label="Удалить"
                                     >
                                         <FaTrash size={12} />
