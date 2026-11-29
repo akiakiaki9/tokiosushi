@@ -428,11 +428,11 @@ export const MENU = [
     description: 'Динамит с лососем, крабом, креветкой. 24 шт.'
   },
   {
-    id: 90, name: 'Сет «4 на 4»', price: 160000, category: 'sets', image: '/images/menu/90.png',
+    id: 90, name: 'Сет «4 на 4»', price: 160000, category: 'sets', image: '/images/menu/91.png',
     description: 'Темпура с лососем, крабом, Динамит с курицей, Южный запечённый. 32 шт.'
   },
   {
-    id: 91, name: 'Сет «Сакура Пати»', price: 280000, category: 'sets', image: '/images/menu/91.png',
+    id: 91, name: 'Сет «Сакура Пати»', price: 280000, category: 'sets', image: '/images/menu/90.png',
     description: 'Тори Чиз, Калифорния Оранж, Инь-Янь, Темпура с крабом, лососем, курицей. 48 шт.'
   },
   {
@@ -509,7 +509,7 @@ export const MENU = [
   // ============================================================
   {
     id: 109, name: 'Четыре сыра', category: 'pizza', image: '/images/menu/109.png',
-    description: 'Чеддер, Пармезан, Дорблю, Моцарелла, белый соус.',
+    description: 'Чеддер, Пармезан, сыр Гауда, Моцарелла, белый соус.',
     variants: [
       { id: '25', label: '25 см', price: 45000 },
       { id: '35', label: '35 см', price: 60000 },

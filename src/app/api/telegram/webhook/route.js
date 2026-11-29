@@ -104,18 +104,15 @@ function categoryMenuText(category) {
     `${items.length} блюд`,
     '',
     ...items.map(formatMenuItem),
-    '',
-    `Для заказа откройте сайт: ${SITE_MENU_URL}`,
   ].join('\n');
 }
 
 function orderText() {
   return [
-    '🛒 Заказ оформляется на сайте:',
-    SITE_MENU_URL,
+    '🛒 Заказ оформляется на сайте.',
     '',
     'Выберите блюда, заполните контактные данные — заказ придёт администратору на подтверждение.',
-    `Если нужна помощь, позвоните: ${PHONE}`,
+    `Нажмите кнопку ниже, чтобы перейти к меню. Если нужна помощь, позвоните: ${PHONE}`,
   ].join('\n');
 }
 
@@ -123,7 +120,7 @@ function deliveryText() {
   return [
     '🚚 Доставка по Бухаре.',
     'Работаем ежедневно с 10:00 до 00:00.',
-    `Оформить заказ можно на сайте: ${SITE_MENU_URL}`,
+    'Оформить заказ можно на сайте — нажмите кнопку ниже.',
     `Стоимость и доступность доставки уточняются при оформлении или по телефону ${PHONE}.`,
   ].join('\n');
 }
@@ -141,9 +138,7 @@ function contactsText() {
     '📍 Tokio Sushi Bukhara',
     'Адрес: Бухара, Узбекистан.',
     `Телефон: ${PHONE}`,
-    `Карта: ${MAP_URL}`,
-    'Instagram: https://www.instagram.com/tokio_sushi_bukhara/',
-    'Telegram: https://t.me/tokio_sushi_bukhara',
+    'Карта и социальные сети доступны по кнопкам ниже.',
   ].join('\n');
 }
 
@@ -151,10 +146,27 @@ function helpText() {
   return [
     'ℹ️ Я автоответчик Tokio Sushi.',
     'Кнопками снизу можно открыть меню, узнать о доставке, графике и контактах.',
-    `Заказ оформляется на сайте: ${SITE_MENU_URL}`,
+    'Заказ оформляется на сайте — нажмите кнопку ниже.',
     `Для срочных вопросов звоните: ${PHONE}`,
   ].join('\n');
 }
+
+function inlineUrlKeyboard(buttons) {
+  return {
+    inline_keyboard: buttons.map(({ text, url }) => [{ text, url }]),
+  };
+}
+
+async function sendUrlButtons(token, chatId, buttons, prompt = 'Откройте нужную страницу:') {
+  return sendMessage(token, chatId, prompt, inlineUrlKeyboard(buttons));
+}
+
+const ORDER_BUTTON = { text: '🍣 Перейти на сайт', url: SITE_MENU_URL };
+const CONTACT_BUTTONS = [
+  { text: '🗺 Открыть карту', url: MAP_URL },
+  { text: '📸 Instagram', url: 'https://www.instagram.com/tokio_sushi_bukhara/' },
+  { text: '✈️ Telegram', url: 'https://t.me/tokio_sushi_bukhara' },
+];
 
 async function callTelegram(token, method, payload) {
   const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
@@ -180,14 +192,12 @@ async function sendMessage(token, chatId, text, replyMarkup = mainKeyboard()) {
 
 async function sendFullMenu(token, chatId) {
   for (let index = 0; index < FULL_MENU_MESSAGES.length; index += 1) {
-    const suffix = index === FULL_MENU_MESSAGES.length - 1
-      ? `\n\nЗаказать: ${SITE_MENU_URL}`
-      : '';
-    await sendMessage(token, chatId, `${FULL_MENU_MESSAGES[index]}${suffix}`, menuKeyboard());
+    await sendMessage(token, chatId, FULL_MENU_MESSAGES[index], menuKeyboard());
     if (index < FULL_MENU_MESSAGES.length - 1) {
       await new Promise((resolve) => setTimeout(resolve, 1100));
     }
   }
+  await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Чтобы оформить заказ, откройте меню:');
 }
 
 async function answerCallback(token, callback, text, showAlert = false) {
@@ -241,9 +251,10 @@ async function handleMessage(token, message) {
       [
         '🍣 Добро пожаловать в Tokio Sushi!',
         'Здесь можно посмотреть меню и узнать информацию о доставке.',
-        `Заказ оформляется на сайте: ${SITE_MENU_URL}`,
+        'Заказ оформляется на сайте — кнопка для перехода ниже.',
       ].join('\n\n')
     );
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
     return;
   }
 
@@ -259,11 +270,13 @@ async function handleMessage(token, message) {
 
   if (text === BUTTONS.order) {
     await sendMessage(token, chatId, orderText());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
     return;
   }
 
   if (text === BUTTONS.delivery) {
     await sendMessage(token, chatId, deliveryText());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню для оформления заказа:');
     return;
   }
 
@@ -274,11 +287,13 @@ async function handleMessage(token, message) {
 
   if (text === BUTTONS.contacts) {
     await sendMessage(token, chatId, contactsText());
+    await sendUrlButtons(token, chatId, CONTACT_BUTTONS, 'Наши ссылки:');
     return;
   }
 
   if (text === BUTTONS.info || command === '/help') {
     await sendMessage(token, chatId, helpText());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
     return;
   }
 
@@ -295,16 +310,19 @@ async function handleMessage(token, message) {
   const category = findCategory(text);
   if (category) {
     await sendMessage(token, chatId, categoryMenuText(category), menuKeyboard());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Чтобы оформить заказ, откройте меню:');
     return;
   }
 
   const normalizedText = normalize(text);
   if (/(заказ|заказать|оформ|купить)/.test(normalizedText)) {
     await sendMessage(token, chatId, orderText());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
     return;
   }
   if (/(достав|курьер)/.test(normalizedText)) {
     await sendMessage(token, chatId, deliveryText());
+    await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню для оформления заказа:');
     return;
   }
   if (/(график|время|открыт|работа|выходн)/.test(normalizedText)) {
@@ -313,6 +331,7 @@ async function handleMessage(token, message) {
   }
   if (/(контакт|адрес|телефон|позвон|карта)/.test(normalizedText)) {
     await sendMessage(token, chatId, contactsText());
+    await sendUrlButtons(token, chatId, CONTACT_BUTTONS, 'Наши ссылки:');
     return;
   }
   if (/(меню|каталог|список)/.test(normalizedText)) {
@@ -321,6 +340,7 @@ async function handleMessage(token, message) {
   }
 
   await sendMessage(token, chatId, helpText());
+  await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
 }
 
 async function handleCallback(token, adminChatId, callback) {
