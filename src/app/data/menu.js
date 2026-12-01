@@ -259,7 +259,7 @@ export const MENU = [
     description: 'Курица, сыр моцарелла, сливочный сыр, сыр чеддер, соус унаги. 8 шт.'
   },
   {
-    id: 56, name: 'Копа Чис', price: 28000, category: 'signature', image: '/images/menu/56.png',
+    id: 56, name: 'Капачиз', price: 28000, category: 'signature', image: '/images/menu/56.png',
     description: 'Сливочный сыр, огурец. 8 шт.'
   },
 
