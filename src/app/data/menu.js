@@ -216,7 +216,12 @@ export const MENU = [
   },
   {
     id: 46, name: 'Динамит с курицей', price: 28000, category: 'baked', image: '/images/menu/46.png',
-    description: 'Курица, огурец, сливочный сыр, сырный соус, кунжут. 8 шт.'
+    description: 'Курица, огурец, сливочный сыр, сырный соус, кунжут. 8 шт.',
+    variantTitle: 'Внешний вид',
+    variants: [
+      { id: 'view-1', label: 'Вариант 1', price: 28000, image: '/images/menu/46.png' },
+      { id: 'view-2', label: 'Вариант 2', price: 28000, image: '/images/menu/46.1.png' },
+    ]
   },
   {
     id: 47, name: 'Динамит Кунсей', price: 45000, category: 'baked', image: '/images/menu/47.png',

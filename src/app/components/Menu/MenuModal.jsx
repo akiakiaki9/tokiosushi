@@ -10,6 +10,7 @@ export default function MenuModal({ item, onClose }) {
     const variants = item.variants || [];
     const selectedVariant = variants.find((variant) => variant.id === selectedVariantId);
     const unitPrice = selectedVariant?.price ?? item.price;
+    const image = selectedVariant?.image || item.image;
 
     useEffect(() => {
         const prev = document.body.style.overflow;
@@ -32,6 +33,7 @@ export default function MenuModal({ item, onClose }) {
                 price: selectedVariant.price,
                 variantId: selectedVariant.id,
                 variantLabel: selectedVariant.label,
+                image: selectedVariant.image || item.image,
             }
             : item;
 
@@ -47,7 +49,7 @@ export default function MenuModal({ item, onClose }) {
                 </button>
 
                 <img
-                    src={item.image || '/images/placeholder.png'}
+                    src={image || '/images/placeholder.png'}
                     alt={item.name}
                     className="modal__img"
                     onError={(e) => { e.currentTarget.src = '/images/placeholder.png'; }}
@@ -58,8 +60,12 @@ export default function MenuModal({ item, onClose }) {
                     <p className="modal__desc">{item.description}</p>
 
                     {variants.length > 0 && (
-                        <div className="modal__variants" role="group" aria-label="Выберите размер или порцию">
-                            <span className="modal__variants-title">Размер / порция</span>
+                        <div
+                            className="modal__variants"
+                            role="group"
+                            aria-label={item.variantTitle || 'Выберите размер или порцию'}
+                        >
+                            <span className="modal__variants-title">{item.variantTitle || 'Размер / порция'}</span>
                             <div className="modal__variants-list">
                                 {variants.map((variant) => (
                                     <button
