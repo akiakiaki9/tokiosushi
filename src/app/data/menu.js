@@ -91,7 +91,7 @@ export const MENU = [
     description: 'Сливочный сыр, угорь, такуан, масаго, соус унаги, кунжут. 8 шт.'
   },
   {
-    id: 16, name: 'Кинава', price: 38000, category: 'rolls', image: '/images/menu/16.png',
+    id: 16, name: 'Окинава', price: 38000, category: 'rolls', image: '/images/menu/16.png',
     description: 'Снежный краб, сливочный сыр, масаго, огурец. 8 шт.'
   },
   {
