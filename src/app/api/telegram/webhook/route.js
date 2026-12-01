@@ -1,4 +1,5 @@
 import { CATEGORIES, MENU } from '@/app/data/menu';
+import { getTelegramAdminChatIds } from '../admins';
 
 const SITE_MENU_URL = 'https://www.tokyosushibar.uz/menu';
 const PHONE = '+998 77 487 65 66';
@@ -207,8 +208,8 @@ async function answerCallback(token, callback, text, showAlert = false) {
   });
 }
 
-async function handleAdminDecision(token, adminChatId, callback, decision) {
-  if (String(callback.message?.chat?.id) !== String(adminChatId)) {
+async function handleAdminDecision(token, adminChatIds, callback, decision) {
+  if (!adminChatIds.includes(String(callback.message?.chat?.id))) {
     await answerCallback(token, callback, 'Нет доступа к этому заказу.', true);
     return;
   }
@@ -343,9 +344,9 @@ async function handleMessage(token, message) {
   await sendUrlButtons(token, chatId, [ORDER_BUTTON], 'Откройте меню и оформите заказ:');
 }
 
-async function handleCallback(token, adminChatId, callback) {
+async function handleCallback(token, adminChatIds, callback) {
   if (callback.data === 'accept' || callback.data === 'reject') {
-    await handleAdminDecision(token, adminChatId, callback, callback.data);
+    await handleAdminDecision(token, adminChatIds, callback, callback.data);
     return;
   }
 
@@ -354,10 +355,10 @@ async function handleCallback(token, adminChatId, callback) {
 
 export async function POST(request) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const adminChatId = process.env.TELEGRAM_ADMIN_CHAT_ID;
+  const adminChatIds = getTelegramAdminChatIds();
   const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
 
-  if (!token || !adminChatId || !webhookSecret) {
+  if (!token || !adminChatIds.length || !webhookSecret) {
     console.error('Telegram webhook configuration is incomplete');
     return Response.json({ error: 'Telegram webhook is not configured' }, { status: 500 });
   }
@@ -369,7 +370,7 @@ export async function POST(request) {
   try {
     const update = await request.json();
     if (update.callback_query) {
-      await handleCallback(token, adminChatId, update.callback_query);
+      await handleCallback(token, adminChatIds, update.callback_query);
     } else if (update.message) {
       await handleMessage(token, update.message);
     }

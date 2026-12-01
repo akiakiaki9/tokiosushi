@@ -1,3 +1,5 @@
+import { getTelegramAdminChatIds } from './admins';
+
 const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -11,9 +13,9 @@ export async function POST(req) {
   try {
     const { customer, location, orderDetails, total } = await req.json();
     const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    const CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID;
+    const ADMIN_CHAT_IDS = getTelegramAdminChatIds();
 
-    if (!TOKEN || !CHAT_ID) {
+    if (!TOKEN || !ADMIN_CHAT_IDS.length) {
       return Response.json({ error: 'Telegram not configured' }, { status: 500 });
     }
 
@@ -60,34 +62,40 @@ export async function POST(req) {
 
     const text = lines.filter(Boolean).join('\n');
 
-    const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: {
-          inline_keyboard: [
-            ...(location
-              ? [[
-                  { text: '🟡 Яндекс.Маршрут', url: yandexRoute },
-                  { text: '🔵 Google.Маршрут', url: googleRoute },
-                ]]
-              : []),
-            [
-              { text: '✅ Принять', callback_data: 'accept' },
-              { text: '❌ Отклонить', callback_data: 'reject' },
+    const results = await Promise.all(ADMIN_CHAT_IDS.map(async (chatId) => {
+      const response = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+          reply_markup: {
+            inline_keyboard: [
+              ...(location
+                ? [[
+                    { text: '🟡 Яндекс.Маршрут', url: yandexRoute },
+                    { text: '🔵 Google.Маршрут', url: googleRoute },
+                  ]]
+                : []),
+              [
+                { text: '✅ Принять', callback_data: 'accept' },
+                { text: '❌ Отклонить', callback_data: 'reject' },
+              ],
             ],
-          ],
-        },
-      }),
-    });
+          },
+        }),
+      });
 
-    if (!res.ok) {
-      const err = await res.text();
-      console.error('Telegram error:', err);
+      return response.ok
+        ? null
+        : await response.text();
+    }));
+
+    const errors = results.filter(Boolean);
+    if (errors.length) {
+      console.error('Telegram error:', errors);
       return Response.json({ error: 'Telegram send failed' }, { status: 500 });
     }
 

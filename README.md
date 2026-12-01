@@ -40,7 +40,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 Для работы webhook нужны переменные Vercel Environment Variables:
 
 - `TELEGRAM_BOT_TOKEN` — токен бота от BotFather.
-- `TELEGRAM_ADMIN_CHAT_ID` — ID чата, куда отправлять заказы.
+- `TELEGRAM_ADMIN_CHAT_IDS` — ID чатов администраторов через запятую, например `123456789,987654321`; заказы будут отправлены каждому из них, оба администратора смогут принять или отклонить заказ.
+- `TELEGRAM_ADMIN_CHAT_ID` — прежняя настройка одного администратора; используется, если `TELEGRAM_ADMIN_CHAT_IDS` не задана.
 - `TELEGRAM_WEBHOOK_SECRET` — случайная строка из латинских букв, цифр, `_` или `-`.
 
 Бот показывает меню и отвечает на вопросы о доставке, графике и контактах. Заказ в Telegram не оформляется: кнопка «Заказать на сайте» ведёт на `https://www.tokyosushibar.uz/menu`. Постоянная клавиатура появляется снизу после `/start`; хранение корзины и база данных для бота не нужны.
