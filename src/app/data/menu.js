@@ -393,7 +393,7 @@ export const MENU = [
     description: 'Динамит с лососем, с крабом, с креветкой, с курицей. 32 шт.'
   },
   {
-    id: 80, name: 'Сет «Компания»', price: 205000, category: 'sets', image: '/images/menu/80.png',
+    id: 80, name: 'Сет «Компания»', price: 250000, category: 'sets', image: '/images/menu/80.png',
     description: 'Тори Чиз, Калифорния Оранж, Инь-Янь, Динамит с лососем, с крабом, с курицей. 60 шт.'
   },
   {
