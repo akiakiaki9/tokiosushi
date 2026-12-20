@@ -89,7 +89,7 @@ export default function Footer() {
                         </li>
                         <li>
                             <FaClock className="footer__contact-icon" />
-                            <span>Ежедневно 10:00 – 00:00</span>
+                            <span>Ежедневно 10:00 – 23:00 (Пятница 14:00 – 23:00)</span>
                         </li>
                         <li>
                             <FaMapMarkerAlt className="footer__contact-icon" />

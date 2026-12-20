@@ -64,7 +64,7 @@ export default function MenuClient({ initialCategory }) {
                         Выбирайте любимое — {MENU.length} блюд из свежих ингредиентов
                     </p>
                     <span className="menu-page__delivery">
-                        Доставка по Бухаре · ежедневно 10:00–00:00
+                        Доставка по Бухаре · ежедневно 10:00–23:00 (Пятница 14:00–23:00)
                     </span>
                 </div>
             </header>

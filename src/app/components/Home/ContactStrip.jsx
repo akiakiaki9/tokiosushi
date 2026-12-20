@@ -31,7 +31,7 @@ export default function ContactStrip() {
                                 </div>
                                 <div>
                                     <span>Часы работы</span>
-                                    <strong>Ежедневно 10:00 – 00:00</strong>
+                                    <strong>Ежедневно 10:00 – 23:00 (Пятница 14:00 – 23:00)</strong>
                                 </div>
                             </div>
                             <a

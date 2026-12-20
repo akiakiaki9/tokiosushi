@@ -7,13 +7,13 @@ import { FaPhone, FaUtensils } from 'react-icons/fa';
 const PHONE_RAW = '+998774876566';
 
 const SCHEDULE = [
-    { day: 'Понедельник', hours: '10:00 – 00:00' },
-    { day: 'Вторник', hours: '10:00 – 00:00' },
-    { day: 'Среда', hours: '10:00 – 00:00' },
-    { day: 'Четверг', hours: '10:00 – 00:00' },
-    { day: 'Пятница', hours: '10:00 – 00:00' },
-    { day: 'Суббота', hours: '10:00 – 00:00' },
-    { day: 'Воскресенье', hours: '10:00 – 00:00' },
+    { day: 'Понедельник', hours: '10:00 – 23:00' },
+    { day: 'Вторник', hours: '10:00 – 23:00' },
+    { day: 'Среда', hours: '10:00 – 23:00' },
+    { day: 'Четверг', hours: '10:00 – 23:00' },
+    { day: 'Пятница', hours: '14:00 – 23:00' },
+    { day: 'Суббота', hours: '10:00 – 23:00' },
+    { day: 'Воскресенье', hours: '10:00 – 23:00' },
 ];
 
 export default function ScheduleCard() {

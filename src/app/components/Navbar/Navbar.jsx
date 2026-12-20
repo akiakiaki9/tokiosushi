@@ -151,7 +151,7 @@ export default function Navbar() {
                         <a href="tel:+998774876566" className="mobile-menu__phone">
                             +998 77 487 65 66
                         </a>
-                        <p className="mobile-menu__hours">Ежедневно 10:00 – 00:00</p>
+                        <p className="mobile-menu__hours">Ежедневно 10:00 – 23:00 (Пятница 14:00 – 23:00)</p>
                         <button
                             className="btn-primary mobile-menu__cart-btn"
                             onClick={() => {

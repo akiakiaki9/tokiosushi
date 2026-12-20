@@ -15,7 +15,7 @@ import './contacts.css';
 export const metadata = {
     title: 'Контакты — Tokio Sushi Bukhara',
     description:
-        'Свяжитесь с Tokio Sushi Bukhara: телефон +998 77 487 65 66, адрес в Бухаре, часы работы 10:00–00:00. Карта и маршрут до суши-бара.',
+        'Свяжитесь с Tokio Sushi Bukhara: телефон +998 77 487 65 66, адрес в Бухаре, часы работы 10:00–23:00 (Пятница 14:00 – 23:00). Карта и маршрут до суши-бара.',
     alternates: { canonical: 'https://www.tokiosushibar.uz/contacts' },
 };
 
@@ -38,7 +38,7 @@ export default function ContactsPage() {
                     </h1>
                     <p className="contacts__subtitle">
                         Заказ доставки, бронирование столика или просто вопрос —
-                        мы всегда на связи с 10:00 до 00:00
+                        мы всегда на связи с 10:00 до 23:00 (Пятница 14:00 – 23:00)
                     </p>
                 </div>
             </header>
@@ -59,7 +59,7 @@ export default function ContactsPage() {
                     <div className="contacts__card-icon"><FaClock /></div>
                     <div className="contacts__card-body">
                         <span>Сегодня открыто</span>
-                        <strong>10:00 – 00:00</strong>
+                        <strong>10:00 – 23:00 (Пятница 14:00 – 23:00)</strong>
                         <small>Ежедневно, без выходных</small>
                     </div>
                 </div>
@@ -175,7 +175,7 @@ export default function ContactsPage() {
                     </div>
                     <div className="contacts__info-row">
                         <FaClock size={12} />
-                        <span>Ежедневно 10:00 – 00:00</span>
+                        <span>Ежедневно 10:00 – 23:00 (Пятница 14:00 – 23:00)</span>
                     </div>
                 </div>
 
